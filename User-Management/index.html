@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>User Management Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">UM</span>
+      <div>
+        <h1>User Management</h1>
+        <p>Directory of people from the DummyJSON API</p>
+      </div>
+    </div>
+    <button id="refreshBtn" class="btn btn-light" type="button">Refresh data</button>
+  </header>
+
+  <main class="container">
+    <!-- Summary -->
+    <section class="summary" aria-label="Summary">
+      <div class="stat stat-total">
+        <span class="stat-label">Total users</span>
+        <strong id="totalCount">–</strong>
+      </div>
+      <div class="stat">
+        <span class="stat-label">By gender</span>
+        <div id="genderCounts" class="chips"></div>
+      </div>
+      <div class="stat stat-wide">
+        <span class="stat-label">By department</span>
+        <div id="deptCounts" class="chips"></div>
+      </div>
+    </section>
+
+    <!-- Controls -->
+    <section class="controls" aria-label="Search, filter and sort">
+      <div class="field field-search">
+        <label for="searchInput">Search by name</label>
+        <input id="searchInput" type="search" placeholder="First or last name" autocomplete="off" />
+      </div>
+      <div class="field">
+        <label for="genderFilter">Gender</label>
+        <select id="genderFilter">
+          <option value="">All</option>
+          <option value="male">Male</option>
+          <option value="female">Female</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="ageFilter">Age</label>
+        <select id="ageFilter">
+          <option value="">All ages</option>
+          <option value="above">Above 30</option>
+          <option value="below">Below 30</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="deptFilter">Department</label>
+        <select id="deptFilter">
+          <option value="">All departments</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="sortSelect">Sort by</label>
+        <select id="sortSelect">
+          <option value="">Default order</option>
+          <option value="name-asc">First name (A–Z)</option>
+          <option value="name-desc">First name (Z–A)</option>
+          <option value="age-asc">Age (low to high)</option>
+          <option value="age-desc">Age (high to low)</option>
+        </select>
+      </div>
+      <button id="resetBtn" class="btn btn-ghost" type="button">Clear all</button>
+    </section>
+
+    <p id="resultInfo" class="result-info" aria-live="polite"></p>
+
+    <!-- Status messages -->
+    <div id="statusBox" class="status" role="status" aria-live="polite"></div>
+
+    <!-- User cards -->
+    <section id="userContainer" class="grid" aria-label="Users"></section>
+
+    <!-- Pagination -->
+    <nav class="pagination" aria-label="Pagination">
+      <button id="prevBtn" class="btn btn-primary" type="button">Previous</button>
+      <span id="pageInfo" class="page-info">Page 1</span>
+      <button id="nextBtn" class="btn btn-primary" type="button">Next</button>
+    </nav>
+  </main>
+
+  <!-- Details modal -->
+  <div id="modal" class="modal" hidden>
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" type="button" aria-label="Close details" data-close>&times;</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
